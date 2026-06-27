@@ -1,17 +1,18 @@
 @echo off
 REM Build script for OpenMalleable Examples
+set LIBDIR=..\lib
 
 echo ========================================
 echo Building OpenMalleable Examples
 echo ========================================
 echo.
 
-REM Check for standalone clang-cl.exe in parent directory
-if exist "..\clang-cl.exe" (
+REM Check for standalone clang-cl.exe in repository root
+if exist "..\..\..\clang-cl.exe" (
     echo Found Clang-CL compiler
     echo.
     echo Building pingpong_agent...
-    "..\clang-cl.exe" /nologo /O2 /Fe:pingpong_agent.exe pingpong_agent.c include\openmalleable.c include\malleable_http_win.c include\malleable_callbacks.c /I include advapi32.lib
+    "..\..\..\clang-cl.exe" /nologo /O2 /Fe:pingpong_agent.exe pingpong_agent.c %LIBDIR%\openmalleable.c %LIBDIR%\malleable_http_win.c %LIBDIR%\malleable_callbacks.c /I %LIBDIR% advapi32.lib
     if %ERRORLEVEL% EQU 0 (
         echo.
         echo ========================================
@@ -20,7 +21,7 @@ if exist "..\clang-cl.exe" (
         echo Executable: pingpong_agent.exe
         echo.
         echo To test:
-        echo   pingpong_agent.exe ..\profiles\random.profile
+        echo   pingpong_agent.exe ..\..\..\profiles\gmail.profile
         exit /b 0
     ) else (
         echo Build failed!
@@ -34,7 +35,7 @@ if %ERRORLEVEL% EQU 0 (
     echo Found system Clang-CL compiler
     echo.
     echo Building pingpong_agent...
-    clang-cl /nologo /O2 /Fe:pingpong_agent.exe pingpong_agent.c include\openmalleable.c include\malleable_http_win.c include\malleable_callbacks.c /I include advapi32.lib
+    clang-cl /nologo /O2 /Fe:pingpong_agent.exe pingpong_agent.c %LIBDIR%\openmalleable.c %LIBDIR%\malleable_http_win.c %LIBDIR%\malleable_callbacks.c /I %LIBDIR% advapi32.lib
     if %ERRORLEVEL% EQU 0 (
         echo.
         echo ========================================
@@ -43,7 +44,7 @@ if %ERRORLEVEL% EQU 0 (
         echo Executable: pingpong_agent.exe
         echo.
         echo To test:
-        echo   pingpong_agent.exe ..\profiles\random.profile
+        echo   pingpong_agent.exe ..\..\..\profiles\gmail.profile
         exit /b 0
     ) else (
         echo Build failed!
@@ -57,7 +58,7 @@ if %ERRORLEVEL% EQU 0 (
     echo Found GCC compiler
     echo.
     echo Building pingpong_agent...
-    gcc -O2 -o pingpong_agent.exe pingpong_agent.c include\openmalleable.c include\malleable_http_win.c include\malleable_callbacks.c -I include -lwinhttp -ladvapi32
+    gcc -O2 -o pingpong_agent.exe pingpong_agent.c %LIBDIR%\openmalleable.c %LIBDIR%\malleable_http_win.c %LIBDIR%\malleable_callbacks.c -I %LIBDIR% -lwinhttp -ladvapi32
     if %ERRORLEVEL% EQU 0 (
         echo.
         echo ========================================
@@ -66,7 +67,7 @@ if %ERRORLEVEL% EQU 0 (
         echo Executable: pingpong_agent.exe
         echo.
         echo To test:
-        echo   pingpong_agent.exe ..\profiles\random.profile
+        echo   pingpong_agent.exe ..\..\..\profiles\gmail.profile
         exit /b 0
     ) else (
         echo Build failed!

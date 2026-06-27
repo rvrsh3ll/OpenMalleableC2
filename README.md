@@ -21,11 +21,31 @@ In this example, the taskings are just a placeholder random string, that the age
 
 **Run ping-pong example:**
 ```
-# Start server
-python examples\pingpong_server.py profiles\gmail.profile
+# Start Python server
+python Server\Python\examples\pingpong_server.py profiles\gmail.profile
+
+# Or start Go server
+cd Server\Go
+go run .\cmd\pingpong-server ..\..\profiles\gmail.profile
 
 # Run agent (in another terminal)
-.\examples\pingpong_agent.exe profiles\gmail.profile
+.\Client\C\examples\pingpong_agent.exe profiles\gmail.profile
+```
+
+**Build C client example:**
+```
+cd Client\C\examples
+build.bat
+```
+
+**Repository layout:**
+```
+Client\C\lib                 C client library
+Client\C\examples             C ping-pong agent example
+Server\Python\lib             Python server library
+Server\Python\examples         Python ping-pong server example
+Server\Go\openmalleable        Go server library
+Server\Go\cmd\pingpong-server  Go ping-pong server example
 ```
 
 Example output:

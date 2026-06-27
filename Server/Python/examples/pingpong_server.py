@@ -12,8 +12,8 @@ from typing import Dict
 
 from flask import Flask, Response, request
 
-# Add include directory to path to import malleable
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "include"))
+# Add Python server library directory to path to import malleable
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "lib"))
 
 from openmalleable import MalleableProfile, MalleableServer, HttpRequest, ProfileMismatchError
 
